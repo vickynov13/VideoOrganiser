@@ -1,0 +1,49 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title YouTube Video Organizer
+    link(rel="stylesheet" href="/public/style.css")
+  body
+    main.container
+      h1 YouTube Video Organizer
+      form#download-form
+        label.toggle(for="details-known")
+          input#details-known(type="checkbox" name="detailsKnown" checked)
+          span Details Known
+        label(for="url") URL
+        input#url(type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." required)
+        label(for="moviename") 
+          span#moviename-label Movie Name
+        input#moviename(type="text" name="moviename" required maxlength="200")
+        label(for="song") Song
+        input#song(type="text" name="song" required maxlength="200")
+        section#known-fields
+          label(for="year") Year
+          input#year(type="number" name="year" min="1900" max=currentYear required)
+          label(for="category") Category
+          select#category(name="category" required)
+            option(value="" selected disabled) Select a year first
+            each category in categories
+              option(value=category)= category
+        button(type="submit") Add to download queue
+        p#message(role="status" aria-live="polite")
+      section.queue
+        .queue-heading
+          h2 Download queue
+          .queue-actions
+            button#clear-completed(type="button" class="button-secondary") Clear
+            button#clear-all(type="button" class="button-danger") Clear all
+        p#queue-message(role="status" aria-live="polite")
+        p#empty-message(class=entries.length ? 'hidden' : '') No downloads queued yet.
+        ul#entries
+          each entry in entries
+            li.entry
+              div.entry-info
+                strong= `${entry.moviename} - ${entry.song}`
+                span= `${entry.year || 'Unknown year'} · ${entry.category}`
+              span.status(class=`status-${entry.status}`)= entry.status
+              if entry.error
+                p.entry-error= entry.error
+      script(src="/public/app.js" defer)

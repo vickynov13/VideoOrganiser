@@ -1,0 +1,18 @@
+{
+  "name": "youtube-video-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local web queue for downloading and organizing YouTube videos",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pug": "^3.0.3"
+  }
+}

@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #20242a;
+  background: #f3f5f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+form,
+.queue {
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #dfe3e8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px #1720330b;
+}
+
+form > label:not(.toggle),
+form section label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid #bac2cc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.toggle {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 600;
+}
+
+button {
+  margin-top: 20px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #155eef;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#message {
+  min-height: 1.4em;
+  margin-bottom: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid #e6e9ed;
+}
+
+.queue-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.queue-heading h2 {
+  margin-bottom: 0;
+}
+
+.queue-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.queue-actions button {
+  margin-top: 0;
+}
+
+.button-secondary {
+  background: #e8edf5;
+  color: #20242a;
+}
+
+.button-danger {
+  background: #b42318;
+}
+
+.entry-info,
+.entry-info span {
+  display: grid;
+  gap: 4px;
+}
+
+.entry-info span,
+.entry-error {
+  color: #5c6570;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.entry-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.status {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eef0f3;
+  text-transform: capitalize;
+}
+
+.status-inprogress {
+  background: #fff2cc;
+}
+
+.status-pass {
+  background: #dcf5e5;
+}
+
+.status-fail {
+  background: #ffe2e0;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
